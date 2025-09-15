@@ -29,7 +29,7 @@
 dfguadgfug
 ```
 
-## 5. Selenium Server (Standolone)
+## 5. Selenium Server Standolone
 # 1.1 Selenium + Java
 ## 1.1.1 Connect Selenium to Intellij project
 
@@ -39,5 +39,67 @@ System.setProperty("webdriver.chrome.driver", "C:\\webdrivers\\chromedriver.exe"
         driver.manage().window().maximize();
 ```
 
-## ТЕСТЫ
+**жирный текст**
+
+*курсив*
+
+~~перечеркиваем текст~~
+
+**жирный _курсив_ текст**
+
+**жирный <sub>_курсив_</sub> текст**
+
+**жирный <sup>_курсив_</sup> текст**
+
+<ins>подчеркивание</ins>
+
+Text text text Text text text Text text text
+> Text text text (заметка)
+
+[Link text](#5-selenium-server-standolone)
+
+Text text text<br/> перенос Text text text Text text text
+
+- [x] Text text text
+- [x] Text text text
+- [ ] Text text text
+
+@github/support What do you think of these updates? :relaxed:
+
+
+СНОСКИ Text text text[^1]
+Text text text[^2] 
+Text text text[^3]
+
+
+[^1]: Text
+[^2]: Text text text 
+[^3]: Text text text
+
+
+> [!NOTE]
+> Test test test
+
+> [!TIP]
+> Test test test
+
+> [!IMPORTANT]
+> Test test test
+
+> [!WARNING]
+> Test test test
+
+> [!CAUTION]
+> Test test test
+
+
+| Rank | Languages |
+|-----:|-----------|
+|     1| JavaScript|
+|     2| Python    |
+|     3| SQL       |
+
+
+
+
   
