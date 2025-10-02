@@ -162,104 +162,341 @@ IntelliJ IDEA Ultimate является платным продуктом. До�
 ---
 *IntelliJ IDEA — мощная IDE, значительно ускоряющая процесс разработки за счет умного автодополнения, рефакторинга и отладки.*
 
+# Установка Selenium Java Client Driver
+
+Руководство по добавлению Selenium в Java-проект для автоматизации веб-тестирования.
+
+## 📥 Скачивание
+
+1. Перейдите на официальную страницу загрузки Selenium:  
+   [https://www.selenium.dev/downloads](https://www.selenium.dev/downloads)
+
+2. В разделе **"Selenium Client & WebDriver Language Bindings"** найдите блок **Java**
+
+3. Нажмите на ссылку для скачивания архивной версии:
+   - **selenium-java-{version}.zip** - полный архив с библиотеками
+
+4. Альтернативная ссылка для скачивания с Maven Central:  
+   [https://mvnrepository.com/artifact/org.seleniumhq.selenium/selenium-java](https://mvnrepository.com/artifact/org.seleniumhq.selenium/selenium-java)
+
+## 📥 Способы установки
+
+## ⚙️ Установка
+
+### Способ 1 (рекомендуемый): Maven
+Добавьте зависимость в файл `pom.xml`:
+
+```xml
+<dependencies>
+    <dependency>
+        <groupId>org.seleniumhq.selenium</groupId>
+        <artifactId>selenium-java</artifactId>
+        <version>4.15.0</version>
+    </dependency>
+</dependencies>
+```
+
+### Способ 2: Ручная установка (архив)
+```bash
+# Распакуйте архив
+unzip selenium-java-{version}.zip
+
+# Структура папок после распаковки:
+selenium-java-{version}/
+├── selenium-java-{version}.jar
+└── libs/
+    ├── byte-buddy-{version}.jar
+    ├── commons-exec-{version}.jar
+    └── ... другие зависимости
+```
+
+### Способ 3: Добавление JAR в проект (Eclipse/IntelliJ IDEA)
+
+1. Создайте папку `lib` в вашем проекте
+2. Скопируйте все JAR-файлы из распакованной папки в `lib/`
+3. Добавьте JAR-файлы в classpath:
+
+**Eclipse**: ПКМ на проекте → Build Path → Configure Build Path → Libraries → Add JARs
+
+**IntelliJ**: File → Project Structure → Libraries → + → Java
+
+### Способ 4: Gradle
+
+Добавьте зависимость в файл `build.gradle`:
+
+```groovy
+dependencies {
+    implementation 'org.seleniumhq.selenium:selenium-java:4.15.0'
+}
+```
+
+# Driver браузеров: установка под Windows
+
+## 🌐 Установка ChromeDriver
+
+### Способ 1: Ручная установка
+1. Определите версию вашего браузера Chrome:
+   - Откройте Chrome
+   - Нажмите `⋮` → `Справка` → `О браузере Chrome`
+   - Запомните номер версии
+
+2. Скачайте совместимый ChromeDriver:
+   - Перейдите на [официальный сайт](https://chromedriver.chromium.org/)
+   - Выберите версию, соответствующую вашему браузеру
+   - Скачайте `chromedriver_win32.zip`
+
+3. Установите ChromeDriver:
+   ```cmd
+   # Распакуйте архив
+   tar -xf chromedriver_win32.zip
+   
+   # Переместите файл в системный PATH
+   move chromedriver.exe C:\Windows\System32\
 
 
+### Способ 2: Использование WebDriverManager
 
+Добавьте в проект Maven:
 
+```xml
+<dependency>
+    <groupId>io.github.bonigarcia</groupId>
+    <artifactId>webdrivermanager</artifactId>
+    <version>5.6.0</version>
+</dependency>
+```
+## Используйте в коде:
 
+```java
+import io.github.bonigarcia.wdm.WebDriverManager;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
 
-## 1. Установка JDK (РАСПИСАТЬ где скачать и как это сделать!!!) рассказать про переменную пути https://adoptium.net/temurin/releases
-* Download `Java Platform JDK 17`
-  ```
-  https://www.oracle.com/java/technologies/downloads/
-  ```
-    *
-  <img width="800" height="400" alt="image" src="https://github.com/user-attachments/assets/1268c509-862b-407d-a048-13dbd03ef0df" />
+public class TestExample {
+    public static void main(String[] args) {
+        WebDriverManager.chromedriver().setup();
+        WebDriver driver = new ChromeDriver();
+        
+        // Дальнейший код теста
+    }
+}
+```
 
-## 2. Установка Intellij Idea (НЕОБХОДИМО УПОМЯНУТЬ ИСПОЛЬЗОВАНИЕ VPN!!!)
-  РЕКОМЕНДУЕТСЯ ULTIMATE VERSION
+## ⚠️ Важные замечания
 
-## 3. ЗАГРУЗКА Selenium Java Client Driver (КАК СКАЧАТЬ selenium для java архивом)
+- Для работы необходим WebDriver для конкретного браузера (ChromeDriver, GeckoDriver и т.д.)
+- Убедитесь, что версия Selenium совместима с версией WebDriver
+- Рекомендуется использовать WebDriver Manager для автоматической загрузки драйверов
+- При ручной установке добавьте все JAR-файлы из папки libs/ в classpath
 
-## 4. Driver браузера, установка под windows
+## 💡 Рекомендации
 
-![Chrome](https://raw.githubusercontent.com/alrra/browser-logos/main/src/chrome/chrome_24x24.png)
+- Используйте менеджер зависимостей (Maven/Gradle) для автоматического обновления версий
+- Следите за совместимостью версий Selenium и WebDriver
+- Для управления драйверами используйте [WebDriverManager](https://github.com/bonigarcia/webdrivermanager) - он автоматически скачивает и настраивает нужные версии
+
+# Selenium Server Standalone: установка и использование
+
+**Selenium Server Standalone** - это сервер, который позволяет запускать тесты на удаленных машинах и управлять браузерами через Selenium Grid.
+
+## 📥 Скачивание
+
+### Способ 1: Официальный сайт
+1. Перейдите на [страницу загрузок Selenium](https://www.selenium.dev/downloads/)
+2. Скачайте файл `selenium-server-{version}.jar`
+
+### Способ 2: Менеджер зависимостей (Maven)
+```xml
+<dependency>
+    <groupId>org.seleniumhq.selenium</groupId>
+    <artifactId>selenium-server</artifactId>
+    <version>4.15.0</version>
+</dependency>
+```
+## 🚀 Запуск сервера
+
+### Базовый запуск (один узел)
+```bash
+java -jar selenium-server-{version}.jar standalone
+```
+### Запуск в режиме Hub (для распределенного тестирования)
 
 ```bash
-dfguadgfug
+java -jar selenium-server-{version}.jar hub
+```
+### Запуск в режиме Node (рабочий узел)
+
+```bash
+java -jar selenium-server-{version}.jar node
 ```
 
-## 5. Selenium Server Standolone
-# 1.1 Selenium + Java
-## 1.1.1 Connect Selenium to Intellij project
+## ⚙️ Пример использования
 
-НУЖНО ЗАКОММЕНТИРОВАТЬ КОД!!!
+### Подключение к Selenium Server в коде
+
 ```java
-System.setProperty("webdriver.chrome.driver", "C:\\webdrivers\\chromedriver.exe");
-        driver.manage().window().maximize();
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.remote.RemoteWebDriver;
+import org.openqa.selenium.remote.DesiredCapabilities;
+import java.net.URL;
+
+public class RemoteTest {
+    public static void main(String[] args) throws Exception {
+        DesiredCapabilities capabilities = new DesiredCapabilities();
+        capabilities.setBrowserName("chrome");
+        
+        WebDriver driver = new RemoteWebDriver(
+            new URL("http://localhost:4444"), 
+            capabilities
+        );
+        
+        try {
+            driver.get("https://www.google.com");
+            System.out.println("Page title: " + driver.getTitle());
+        } finally {
+            driver.quit();
+        }
+    }
+}
 ```
 
-**жирный текст**
+## 🔧 Настройка портов
 
-*курсив*
+```bash
+# Запуск на конкретном порту
+java -jar selenium-server-{version}.jar standalone --port 5555
 
-~~перечеркиваем текст~~
+# Запуск с разными портами для разных компонентов
+java -jar selenium-server-{version}.jar hub --port 4444
+java -jar selenium-server-{version}.jar node --publish-events tcp://localhost:4442 --subscribe-events tcp://localhost:4443
+```
 
-**жирный _курсив_ текст**
+# Selenium + Java: Создание проекта в IntelliJ IDEA
 
-**жирный <sub>_курсив_</sub> текст**
+## 🚀 Создание нового проекта
 
-**жирный <sup>_курсив_</sup> текст**
+### Шаг 1: Создайте Java проект
+1. Запустите IntelliJ IDEA
+2. Выберите `New Project`
+3. Укажите:
+   - **Name**: `selenium-java-project`
+   - **Language**: Java
+   - **Build system**: Maven или Gradle (рекомендуется)
+   - **JDK**: Выберите установленную JDK
 
-<ins>подчеркивание</ins>
+### Шаг 2: Настройте структуру проекта
+```java
+src/
+├── main/
+│   └── java/
+│       └── com/
+│           └── example/
+│               └── tests/
+└── test/
+    └── java/
+        └── com/
+            └── example/
+                └── tests/
+```
+### Способ 1: Maven (рекомендуется)
 
-Text text text Text text text Text text text
-> Text text text (заметка)
+Добавьте в `pom.xml`:
 
-[Link text](#5-selenium-server-standolone)
+```xml
+<dependencies>
+    <dependency>
+        <groupId>org.seleniumhq.selenium</groupId>
+        <artifactId>selenium-java</artifactId>
+        <version>4.15.0</version>
+    </dependency>
+    <dependency>
+        <groupId>io.github.bonigarcia</groupId>
+        <artifactId>webdrivermanager</artifactId>
+        <version>5.6.0</version>
+    </dependency>
+</dependencies>
+```
+### Способ 2: Gradle
 
-Text text text<br/> перенос Text text text Text text text
+Добавьте в `build.gradle`:
 
-- [x] Text text text
-- [x] Text text text
-- [ ] Text text text
+```groovy
+dependencies {
+    implementation 'org.seleniumhq.selenium:selenium-java:4.15.0'
+    implementation 'io.github.bonigarcia:webdrivermanager:5.6.0'
+}
+```
+## 🧪 Создание первого теста
 
-@github/support What do you think of these updates? :relaxed:
+### Шаг 1: Создайте тестовый класс
+
+```java
+package com.example.tests;
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import io.github.bonigarcia.wdm.WebDriverManager;
+
+public class FirstTest {
+    public static void main(String[] args) {
+        // Автоматическая настройка ChromeDriver
+        WebDriverManager.chromedriver().setup();
+        
+        WebDriver driver = new ChromeDriver();
+        
+        try {
+            driver.get("https://www.google.com");
+            System.out.println("Page title: " + driver.getTitle());
+        } finally {
+            driver.quit();
+        }
+    }
+}
+```
+### Шаг 2: Запустите тест
+
+- Нажмите ▶️ рядом с методом `main`
+- Или используйте сочетание клавиш `Ctrl+Shift+F10`
+
+## 🔧 Настройка конфигурации запуска
+
+### Для Maven:
+
+```xml
+<build>
+    <plugins>
+        <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-compiler-plugin</artifactId>
+            <version>3.11.0</version>
+            <configuration>
+                <source>11</source>
+                <target>11</target>
+            </configuration>
+        </plugin>
+    </plugins>
+</build>
+```
+
+## 💡 Советы по работе в IntelliJ IDEA
+
+- Используйте **Live Templates** для быстрого создания тестов
+- Настройте **Code Formatting** в `Settings → Editor → Code Style`
+- Используйте **Debug mode** для отладки тестов
+- Добавьте **Plugins**: Cucumber, TestNG, JUnit для расширения функциональности
+
+## 🐛 Решение частых проблем
+
+### Проблема: "Cannot resolve symbol WebDriver"
+**Решение:** Обновите Maven/Gradle зависимости через:
+- Maven: `mvn clean compile`
+- Gradle: `./gradlew build`
+- Или в IDEA: `File → Reload All Projects`
+
+### Проблема: WebDriver не находится
+**Решение:** Убедитесь, что WebDriverManager добавлен в зависимости
 
 
-СНОСКИ Text text text[^1]
-Text text text[^2] 
-Text text text[^3]
-
-
-[^1]: Text
-[^2]: Text text text 
-[^3]: Text text text
-
-
-> [!NOTE]
-> Test test test
-
-> [!TIP]
-> Test test test
-
-> [!IMPORTANT]
-> Test test test
-
-> [!WARNING]
-> Test test test
-
-> [!CAUTION]
-> Test test test
-
-
-| Rank | Languages |
-|-----:|-----------|
-|     1| JavaScript|
-|     2| Python    |
-|     3| SQL       |
 
 
 
-
-  
