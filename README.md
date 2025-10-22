@@ -1,4 +1,4 @@
-# Учебный проект selenium-spring-java-randewoo
+# Учебный проект selenium-spring-java-nudeparf
 
 <p align="center"><a href="https://selenium.dev"><img src="https://selenium.dev/images/selenium_logo_square_green.png" width="100" alt="Selenium"/></a></p>
 
